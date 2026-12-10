@@ -9,7 +9,7 @@
 | 应当 | 禁止 |
 | --- | --- |
 | 用下方高层 CLI / MCP 工具完成查询与配置 | 用 qbase 直连、uploadappconfig/getappconfig、newticket、Whistle 等底层绕过 |
-| `wechatide -c <clientName> -t <toolName>`（`--help` 发现参数） | 臆造工具名或参数 |
+| `wechatide -c <clientName> <toolName>`（`--help` 查看参数） | 臆造工具名或参数 |
 | 优先 `cloud_query_msg_push` / `cloud_manage_msg_push` | 把 CloudBase MCP 内部名 `queryMessagePush` / `manageMessagePush` 当作日常 CLI |
 
 
@@ -82,13 +82,7 @@ wechatide -c <clientName> cloud_fn_deploy \
 
 ### 体验版 / 真机验证
 
-```bash
-wechatide -c <clientName> miniprogram_upload \
-  --project <absProjectPath> \
-  --upload-version <x.y.z> --desc "<desc>"
-```
-
-手机快速推送优先 `auto_preview`。客服入口通常需要 `<button open-type="contact">`。
+用 `auto_preview` 推送到手机。用户要求上传体验版时用 `upload`，命令见[编译、预览与上传](build-preview.md)。客服入口通常需要 `<button open-type="contact">`。
 
 ---
 
@@ -178,4 +172,4 @@ CLI 日志查询工具若尚未稳定，不要教授底层 CGI 绕过；优先 I
 
 ## 相关
 
-- 本 scene 总览：[`../SKILL.md`](../SKILL.md)
+[返回云开发指南](cloudbase.md)

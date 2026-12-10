@@ -1,16 +1,6 @@
----
-name: installer
-description: >-
-  检查、下载或更新微信开发者工具。识别未安装、wechatide CLI 不可用、NW.js 版及过低的 Electron
-  版本并强制进入更新流程；也处理 agent_ahead 后出现的明确版本兼容 blocker。支持手动或主动下载。
-  Skill 首次安装/导入时须先跑 check-installation；DMG 等未写入 PATH 时用 ensure-cli-path 补齐软链。
----
+# 安装、更新与 CLI 路径
 
-# installer
-
-本 scene 负责更新提醒、获取安装包和安装指引，不调用 `wechatide` 业务工具。安装缺失或不兼容时无需执行根 SKILL 的可用状态检查。
-
-安装诊断结果处理 → **只读** [运行前检查](../../references/environment-readiness.md)，本文不复述细则。
+在技能包根目录运行下列脚本。首次安装或导入技能、明确检查安装状态或 CLI 无法执行时，先做安装诊断。日常使用见[运行前检查](environment-readiness.md)。
 
 ## 选包决策（先看这里）
 
@@ -36,24 +26,12 @@ description: >-
 
 版本末位：`0` 稳定、`1` RC、`2` Nightly。不要猜测或拼接未在官方下载配置中出现的链接。
 
-## 触发条件
-
-以下任一进入本 scene：
-
-- 用户要求下载、安装或更新
-- **本 skill 首次安装 / 首次导入到 agent**，或用户说「安装 skill / 配置 wechatide-skill」（先跑下方安装状态检查）
-- **`wechatide` 调用不了**，经 `check-installation.mjs` 诊断后需安装或更新
-- 诊断结果为 NW.js、Electron 版本过低、或 `cli_unavailable` 等 `mustEnterInstaller: true`
-- `versionRelation: agent_ahead` 且后续因工具/参数不受支持等**明确兼容 blocker**无法继续
-
-**日常业务会话**不要主动跑安装检查；**Skill 安装/导入时必须跑**。进入后不要重复 `check_wechatide_status`（安装完成前也无需根 SKILL 可用状态门禁）。
-
 ## 安装状态检查（三种引导）
 
 ```bash
-node skills/installer/scripts/check-installation.mjs
+node scripts/check-installation.mjs
 # 非默认安装路径：
-node skills/installer/scripts/check-installation.mjs --install-root "<安装目录>"
+node scripts/check-installation.mjs --install-root "<安装目录>"
 ```
 
 检查顺序：定位安装目录 → NW.js 标记 → Electron `version` → PATH / 安装目录 `wechatide` → 版本达标且 CLI 可用才 `compatible: true`（成功时带 `command`）。
@@ -64,7 +42,7 @@ node skills/installer/scripts/check-installation.mjs --install-root "<安装目�
 | 2 | **已安装**但无 `wechatide` 或**版本过低/不兼容** | `mustEnterInstaller: true`（如 `wechatide_missing` / `electron_version_too_old` / `nw_runtime_incompatible` / `cli_unavailable`） | 引导更新到兼容包；**禁止**继续业务工具 |
 | 3 | **已安装**（常为 macOS **DMG** 拖装），CLI 在 App 内但 PATH 无命令 | `compatible: true` 且有绝对路径 `command`，或日常仍找不到 `wechatide` | **只**跑 `ensure-cli-path.mjs` 建软链；**禁止**因此重新下载安装包 |
 
-结果字段释义见 [运行前检查](../../references/environment-readiness.md)。
+结果字段释义见 [运行前检查](environment-readiness.md)。
 
 ## 补齐 PATH / 软链（DMG 等未写入 PATH 时）
 
@@ -73,11 +51,11 @@ macOS **PKG** 安装会在 postinstall 里把 `wechatide` 软链到 `/usr/local/
 已装且 `check-installation.mjs` 能给出绝对路径 `command`，但日常命令 `wechatide` 不可用时，先跑：
 
 ```bash
-node skills/installer/scripts/ensure-cli-path.mjs
+node scripts/ensure-cli-path.mjs
 # 仅检查是否已在 PATH / 软链正确：
-node skills/installer/scripts/ensure-cli-path.mjs --check
+node scripts/ensure-cli-path.mjs --check
 # 非默认安装路径：
-node skills/installer/scripts/ensure-cli-path.mjs --install-root "<安装目录>"
+node scripts/ensure-cli-path.mjs --install-root "<安装目录>"
 ```
 
 脚本行为：
@@ -95,9 +73,9 @@ node skills/installer/scripts/ensure-cli-path.mjs --install-root "<安装目录>
 
 ```bash
 # 日常
-node skills/installer/scripts/resolve-download.mjs --channel stable --url-only
+node scripts/resolve-download.mjs --channel stable --url-only
 # 兼容修复 / 用户要 Nightly
-node skills/installer/scripts/resolve-download.mjs --channel latest --url-only
+node scripts/resolve-download.mjs --channel latest --url-only
 ```
 
 脚本：拉官方下载页与配置 → 只接受规定前缀 → 按本机筛选并排除不大于门槛的包 → `stable` 按末位 `0→1→2`，`latest` 只选末位 `2` → `download_redirect` 的 `from` 改为 `skillauto`；macOS 探测重定向，非 `.pkg` 则跳过。
@@ -128,7 +106,7 @@ curl --fail --location --remote-header-name --remote-name "<resolvedUrl>"
 
 不得把 agent 侧 skill 写回安装目录；对齐只能从新安装目录的 `skillPath` 单向导入。
 
-安装后重跑 `check-installation.mjs`；仅 `compatible: true` 后再做根 SKILL 可用状态检查（`check_wechatide_status`），确认 `loginExpired: false` 后回原业务 scene 重试一次。日常命令仍找不到 `wechatide` 时，先跑 `ensure-cli-path.mjs` 补软链/PATH，再按 [运行前检查](../../references/environment-readiness.md) 处理（勿循环下载）。
+安装后重跑 `check-installation.mjs`；仅 `compatible: true` 后再做会话状态检查（`check_wechatide_status`），确认 `loginExpired: false` 后回原任务重试一次。日常命令仍找不到 `wechatide` 时，先跑 `ensure-cli-path.mjs` 补软链/PATH，再按 [运行前检查](environment-readiness.md) 处理（勿循环下载）。
 
 ## 失败处理
 

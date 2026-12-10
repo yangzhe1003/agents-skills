@@ -11,9 +11,9 @@
  *   将安装目录加入用户 PATH（使 wechatide.cmd 可被 where 找到）
  *
  * 用法:
- *   node skills/installer/scripts/ensure-cli-path.mjs
- *   node skills/installer/scripts/ensure-cli-path.mjs --check
- *   node skills/installer/scripts/ensure-cli-path.mjs --install-root "/Applications/wechatwebdevtools.app"
+ *   node scripts/ensure-cli-path.mjs
+ *   node scripts/ensure-cli-path.mjs --check
+ *   node scripts/ensure-cli-path.mjs --install-root "/Applications/wechatwebdevtools.app"
  */
 
 import { spawnSync } from 'node:child_process'

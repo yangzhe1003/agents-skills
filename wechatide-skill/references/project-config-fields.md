@@ -1,8 +1,14 @@
-# project.config 字段速查
+# 项目配置与字段速查
 
-本 skill 内的字段说明与写入规则（含 `skills/project-config/SKILL.md`）优先于外部文档。
+直接读写项目根目录的 JSON，配置操作无需启动或登录开发者工具。先读取 `project.config.json` 和已有的 `project.private.config.json`，确认生效值后只合并目标字段，保留其余配置和合法 JSON 格式。
 
-官方文档仅作补充：[项目配置文件](https://developers.weixin.qq.com/miniprogram/dev/devtools/projectconfig.html)。
+| 用户意图 | 写入位置与字段 |
+| --- | --- |
+| 关闭合法域名校验、开启热重载或 Skyline 调试 | 本地 `project.private.config.json` 的 `setting.urlCheck: false`、`setting.compileHotReLoad: true` 或 `setting.skylineRenderEnable: true` |
+| 启用 ES6 与增强编译、修改上传压缩 | 共享 `project.config.json` 的 `setting`，ES6 与 enhance 同开同关。压缩字段见下表 |
+| 设置源码根目录、基础库、AppID | 通常修改共享文件顶层的 `miniprogramRoot`、`libVersion` 或 `appid` |
+
+开发期偏好优先写 private，影响编译或上传产物的选项写 common。若修改后未生效，检查 private 的同名覆盖项。更改 `packOptions` 或 `watchOptions` 后可能需要重新打开项目。字段定义另见[项目配置文件](https://developers.weixin.qq.com/miniprogram/dev/devtools/projectconfig.html)。
 
 ## `setting` 字段速查
 

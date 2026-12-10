@@ -1,13 +1,4 @@
----
-name: cloudbase-operator
-description: >-
-  小程序/小游戏云开发操作：云环境、云函数部署、云数据库、云存储、消息推送。
-  用户提到云环境、云函数、集合/文档、云存储上传下载、消息推送/客服回调时使用。
----
-
-# cloudbase-operator
-
-## 用途
+# 云开发
 
 云资源查询与变更。`env` 不明确时先 `cloud_env_list`，**禁止自动选环境**。
 
@@ -30,7 +21,7 @@ description: >-
 - 云函数：`cloud_fn_list` → `cloud_fn_info` / 部署
 - 云数据库：`cloud_db_read_struct` → `cloud_db_read_doc` / 写结构 / 写文档
 - 云存储：`cloud_query_storage` 的 `list` / `info` → `cloud_manage_storage`
-- 消息推送：`cloud_query_msg_push` → `cloud_manage_msg_push`（详见 [references/message-push-customer-service.md](references/message-push-customer-service.md)）
+- 消息推送：`cloud_query_msg_push` → `cloud_manage_msg_push`（详见 [message-push-customer-service.md](message-push-customer-service.md)）
 
 ## 意图 → 工具
 
@@ -51,13 +42,13 @@ description: >-
 wechatide -c <clientName> cloud_env_list --appid <appid>
 wechatide -c <clientName> cloud_fn_deploy --appid <appid> --env <envId> --path <cloudFunctionDir> --remote-npm-install
 wechatide -c <clientName> cloud_fn_inc_deploy --appid <appid> --env <envId> --path <cloudFunctionDir> --file index.js
-wechatide -c <clientName> cloud_db_read_doc --appid <appid> --env <envId> --collection-name <collection> --query-file ./query.json
+wechatide -c <clientName> cloud_db_read_doc --appid <appid> --env <envId> --collection-name <collection> --query-file <absoluteQueryFile>
 wechatide -c <clientName> cloud_query_storage --appid <appid> --env <envId> --action list --cloud-path <cloudPath>
 wechatide -c <clientName> cloud_query_msg_push --appid <appid> --env <envId> --action list
 wechatide -c <clientName> cloud_manage_msg_push --appid <appid> --env <envId> --function-name <fnName> --action subscribe
 ```
 
-复杂 JSON 参数用 `--*-file`。更新文档优先 `$set`/`$inc`/`$unset`。完整参数见 `--help`。消息推送/客服自动回复详见 [references/message-push-customer-service.md](references/message-push-customer-service.md)。
+复杂 JSON 参数用 `--*-file`。更新文档优先 `$set`/`$inc`/`$unset`。完整参数见 `--help`。消息推送/客服自动回复详见 [message-push-customer-service.md](message-push-customer-service.md)。
 
 ## 边界
 
@@ -74,19 +65,9 @@ wechatide -c <clientName> cloud_manage_msg_push --appid <appid> --env <envId> --
 | env 不明 / 多环境 | `cloud_env_list` 后让用户选；**禁止**自动挑 |
 | 环境未开通 / 无权限 | 说明需公众平台开通或换有权限账号；勿死循环部署 |
 | 用户拒绝或确认超时 | **不要**重试写操作 |
-| `--project` 相关错误 | [project-tool-error-guide.md](../../wechatide-tools/references/project-tool-error-guide.md) |
+| `--project` 相关错误 | [project-tool-error-guide.md](project-tool-error-guide.md) |
 | 部署/写库部分成功 | 原样保留返回结构，说明已成功与失败项 |
 | 消息推送 version 冲突 | 先 `cloud_query_msg_push --action list` 再重试 manage |
-
-## 移交
-
-遵循根 SKILL「跨 scene 移交」。
-
-| 目标 | 还需 |
-|------|------|
-| project-config | 需改 `cloudfunctionRoot` 等本地配置时 |
-| debugger | 云调用失败且要对照小程序侧日志时：`project` + 现象 |
-| 结束 | appid、env、已做读写操作摘要 |
 
 ## 备注
 

@@ -1,7 +1,5 @@
 # 异步任务与轮询
 
-**全局规则**（所有 scene 共用；scene 文档不要再复述 pending / 轮询细节）。
-
 任何 toolCall 返回 `status: pending` 和 `taskId` 时，停在当前业务步骤（不要把「已发起」当成成功），并提醒用户：需在微信开发者工具内完成授权、扫码或操作确认（交互在开发者工具内，不在聊天中）。
 
 ## 何时必须主动轮询
@@ -50,7 +48,7 @@ wechatide -c <clientName> polling_task_result --task-id <taskId>
 - 可用于识别同一操作的非敏感参数摘要（不得记录访问令牌）
 - 最后状态与已轮询次数（若有）
 
-根 SKILL 移交时写入 `pendingTask`。
+在任务上下文中保存这些字段为 `pendingTask`，以便后续恢复。
 
 ## 恢复与重发
 

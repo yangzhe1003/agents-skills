@@ -1,8 +1,14 @@
 # 工具索引
 
-按 `id` 查主 scene。对工具名或用法不确定时，先 `wechatide <id> -h`（或 `--help`），再调用；亦可查 `tools.yaml`。
+按 `id` 查找工具，用 `wechatide <id> -h` 或[注册表](tools.yaml)查询参数。`scene` 是注册表里的操作分类，首项表示主要用途，对应以下包内指南。
 
-`tools.yaml` 的 `scenes` **第一项为主归属**；多项时其余为可借用 scene，勿跨 scene 随便混用。
+| scene | 操作指南 |
+| --- | --- |
+| initializer、project-manager | [项目管理与登录](projects.md) |
+| compiler、previewer | [编译、预览与上传](build-preview.md) |
+| automator、debugger | [模拟器自动化与调试](simulator.md) |
+| cloudbase-operator | [云开发](cloudbase.md) |
+| 通用异步查询 | [异步任务与轮询](async-task-polling.md) |
 
 | id | scene | 摘要 |
 |----|-------|------|
@@ -56,5 +62,5 @@
 
 ## 已废弃（勿调用，且不出现在 `wechatide -h` 默认目录）
 
-- `project_setting_get`：【已废弃】请改用 skills/project-config：直接读取 project.config.json / project.private.config.json。调用仅返回废弃提示。
-- `project_setting_update`：【已废弃】请改用 skills/project-config：直接修改 project.config.json / project.private.config.json。调用仅返回废弃提示，不会写入。
+- `project_setting_get`：【已废弃】请按[项目配置](project-config-fields.md)操作：直接读取 project.config.json / project.private.config.json。调用仅返回废弃提示。
+- `project_setting_update`：【已废弃】请按[项目配置](project-config-fields.md)操作：直接修改 project.config.json / project.private.config.json。调用仅返回废弃提示，不会写入。

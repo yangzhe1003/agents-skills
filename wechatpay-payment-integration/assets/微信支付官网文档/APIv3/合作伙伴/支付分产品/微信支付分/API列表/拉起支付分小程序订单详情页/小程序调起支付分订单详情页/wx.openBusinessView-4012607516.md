@@ -38,14 +38,7 @@ title_display: "APIv3/合作伙伴/支付分产品/微信支付分/API列表/拉
 | 参数名 | 类型 | 必填 | 描述 |
 | --- |  --- | --- | --- |
 | businessType | string(32) | true | 固定配置：wxpayScoreDetail。 |
-| extraData | Object | true | 需要传递给支付分的业务数据。 |
-| extraData.mch_id | string(32) | true | 【服务商商户号】调用支付分创单接口提交的商户号，商户号需开通支付分产品权限，且与appid有绑定关系，详见 [服务商商户号与AppID账号关联管理](https://kf.qq.com/faq/200520fueQrI200520aQf6Rr.html)。 |
-| extraData.service_id | string(32) | true | 【服务ID】商户支付分服务的唯一标识，由32位数字组成。支付分产品权限审核通过后，微信支付运营会向商户提供该ID。 |
-| extraData.out_order_no | string(32) | true | 【商户服务订单号】 商户系统内部服务订单号，要求32个字符内，只能是数字、大小写字母\_-&#124;\* 且在同一个商户号下唯一。需要开发者特别注意，该参数不可用于申请退款接口中的 out\_trade\_no 参数。 |
-| extraData.timestamp | string(32) | true | 【时间戳】标准北京时间，时区为东八区，自1970年1月1日 0点0分0秒以来的秒数。注意：部分系统取到的值为毫秒级，需要转换成秒(10位数字)。 |
-| extraData.nonce_str | string(32) | true | 【随机串】生成签名随机串。由数字、大小写字母组成，长度不超过32位。 |
-| extraData.sign_type | string(32) | true | 【签名类型】仅支持HMAC-SHA256。 |
-| extraData.sign | string(64) | true | 【签名值】使用字段mch\_id、service\_id、out\_order\_no、timestamp、nonce\_str、sign\_type按照 [签名生成算法](https://pay.weixin.qq.com/doc/v2/partner/4011985884.md) 计算得出的签名值。<br>注意：该接口签名需使用APIv2密钥 |
+| extraData | Object | true | 需要传递给支付分的业务数据。<br>属性<br>mch\_id必填  string(32)<br>【服务商商户号】调用支付分创单接口提交的商户号，商户号需开通支付分产品权限，且与appid有绑定关系，详见 [服务商商户号与AppID账号关联管理](https://kf.qq.com/faq/200520fueQrI200520aQf6Rr.html)。<br>* * *<br>service\_id必填  string(32)<br>【服务ID】商户支付分服务的唯一标识，由32位数字组成。支付分产品权限审核通过后，微信支付运营会向商户提供该ID。<br>* * *<br>out\_order\_no必填  string(32)<br>【商户服务订单号】 商户系统内部服务订单号，要求32个字符内，只能是数字、大小写字母\_-&#124;\* 且在同一个商户号下唯一。需要开发者特别注意，该参数不可用于申请退款接口中的 out\_trade\_no 参数。<br>* * *<br>timestamp必填  string(32)<br>【时间戳】标准北京时间，时区为东八区，自1970年1月1日 0点0分0秒以来的秒数。注意：部分系统取到的值为毫秒级，需要转换成秒(10位数字)。<br>* * *<br>nonce\_str 必填  string(32)<br>【随机串】生成签名随机串。由数字、大小写字母组成，长度不超过32位。<br>* * *<br>sign\_type必填  string(32)<br>【签名类型】仅支持HMAC-SHA256。<br>* * *<br>sign必填  string(64)<br>【签名值】使用字段mch\_id、service\_id、out\_order\_no、timestamp、nonce\_str、sign\_type按照 [签名生成算法](https://pay.weixin.qq.com/doc/v2/partner/4011985884.md) 计算得出的签名值。<br>注意：该接口签名需使用APIv2密钥 |
 
 wx.openBusinessView 请求示例
 

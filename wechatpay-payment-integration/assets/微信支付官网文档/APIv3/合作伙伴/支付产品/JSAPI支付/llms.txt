@@ -1,4 +1,4 @@
->更新时间：2026.10.09
+>更新时间：2026.11.08
 
 # 微信支付 - JSAPI支付（普通服务商）文档索引
 
@@ -9,10 +9,11 @@
 - [常见问题](https://pay.weixin.qq.com/doc/v3/partner/4013334850.md)
 - [开发指引](https://pay.weixin.qq.com/doc/v3/partner/4012069859.md)
 - [开发接入准备](https://pay.weixin.qq.com/doc/v3/partner/4012069853.md)
+- [接入易错点](https://pay.weixin.qq.com/doc/v3/partner/4054250946.md)
 - [错误码](https://pay.weixin.qq.com/doc/v3/partner/4020802282.md)
 
 ## API 列表
-- [JSAPI/小程序下单](https://pay.weixin.qq.com/doc/v3/partner/4012738519.md)
+- [JSAPI下单](https://pay.weixin.qq.com/doc/v3/partner/4012738519.md)
 - [JSAPI调起支付](https://pay.weixin.qq.com/doc/v3/partner/4012069855.md)
 - [微信支付订单号查询订单](https://pay.weixin.qq.com/doc/v3/partner/4012738964.md)
 - [关闭订单](https://pay.weixin.qq.com/doc/v3/partner/4012739019.md)
@@ -27,9 +28,9 @@
 - [下载账单](https://pay.weixin.qq.com/doc/v3/partner/4012085421.md)
 
 ## 请求示例
-- [JSAPI/小程序下单 - curl 示例](https://pay.weixin.qq.com/doc/v3/partner/4012738519-curl.md)
-- [JSAPI/小程序下单 - Java 示例](https://pay.weixin.qq.com/doc/v3/partner/4012738519-java.md)
-- [JSAPI/小程序下单 - Go 示例](https://pay.weixin.qq.com/doc/v3/partner/4012738519-go.md)
+- [JSAPI下单 - curl 示例](https://pay.weixin.qq.com/doc/v3/partner/4012738519-curl.md)
+- [JSAPI下单 - Java 示例](https://pay.weixin.qq.com/doc/v3/partner/4012738519-java.md)
+- [JSAPI下单 - Go 示例](https://pay.weixin.qq.com/doc/v3/partner/4012738519-go.md)
 - [关闭订单 - curl 示例](https://pay.weixin.qq.com/doc/v3/partner/4012739019-curl.md)
 - [关闭订单 - Java 示例](https://pay.weixin.qq.com/doc/v3/partner/4012739019-java.md)
 - [关闭订单 - Go 示例](https://pay.weixin.qq.com/doc/v3/partner/4012739019-go.md)

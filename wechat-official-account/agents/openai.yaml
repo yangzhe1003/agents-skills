@@ -1,0 +1,4 @@
+interface:
+  display_name: "微信公众号 · 草稿管理"
+  short_description: "检查微信公众号文章配图，准备、查询和管理图文草稿，不执行发布"
+  default_prompt: "用 $wechat-official-account 在本地检查这篇公众号草稿的内容和配图，先不上传。"

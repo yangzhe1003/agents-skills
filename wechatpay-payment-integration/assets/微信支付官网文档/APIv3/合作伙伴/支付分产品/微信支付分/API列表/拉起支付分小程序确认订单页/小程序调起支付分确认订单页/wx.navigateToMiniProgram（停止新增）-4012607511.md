@@ -43,8 +43,7 @@ title_display: "APIv3/合作伙伴/支付分产品/微信支付分/API列表/拉
 | --- |  --- | --- | --- |
 | appId | string(32) | true | 支付分小程序appid，固定值，请传入wxd8f3793ea3b935b8。 |
 | path | string(64) | true | 固定配置：pages/use/use |
-| extraData | Object | true | 需要传递给支付分的业务数据。 |
-| extraData.package | string(128) | true | 【跳转支付分小程序订单数据】创建支付分订单成功后返回，用于拉起支付分小程序确认订单页面，由数字大小写字母\_-符号组成，不超过300字符。 |
+| extraData | Object | true | 需要传递给支付分的业务数据。<br>属性<br>package必填  string(128)<br>【跳转支付分小程序订单数据】创建支付分订单成功后返回，用于拉起支付分小程序确认订单页面，由数字大小写字母\_-符号组成，不超过300字符。 |
 
 wx.navigateToMiniProgram 请求示例
 

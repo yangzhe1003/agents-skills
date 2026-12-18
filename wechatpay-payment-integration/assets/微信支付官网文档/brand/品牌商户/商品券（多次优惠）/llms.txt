@@ -1,4 +1,4 @@
->更新时间：2026.10.09
+>更新时间：2026.11.08
 
 # 微信支付 - 商品券（多次优惠）（品牌商户）文档索引
 
@@ -138,6 +138,7 @@
 - [商品券可核销时间规则说明（coupon_available_period）](https://pay.weixin.qq.com/doc/brand/4016676021.md)
 - [商品券客户端消息推送页面](https://pay.weixin.qq.com/doc/brand/4019005702.md)
 - [商品券结构及修改说明](https://pay.weixin.qq.com/doc/brand/4018984347.md)
+- [品类券头图设计规范](https://pay.weixin.qq.com/doc/brand/4043213618.md)
 ### API请求示例-创建商品券
 - [【多次优惠-全场-折扣券】API请求示例](https://pay.weixin.qq.com/doc/brand/4016756232.md)
 - [【多次优惠-全场-满减券】API请求示例](https://pay.weixin.qq.com/doc/brand/4016756233.md)

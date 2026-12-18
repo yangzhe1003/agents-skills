@@ -1,4 +1,4 @@
->更新时间：2026.10.09
+>更新时间：2026.11.08
 
 # 微信支付 - 医保支付（普通商户）文档索引
 
@@ -8,6 +8,7 @@
 - [产品介绍](https://pay.weixin.qq.com/doc/v3/merchant/4016824672.md)
 - [开发指引](https://pay.weixin.qq.com/doc/v3/merchant/4016824681.md)
 - [开发接入准备](https://pay.weixin.qq.com/doc/v3/merchant/4016824684.md)
+- [接入易错点](https://pay.weixin.qq.com/doc/v3/merchant/4054257698.md)
 - [错误码](https://pay.weixin.qq.com/doc/v3/merchant/4020801245.md)
 
 ## API 列表

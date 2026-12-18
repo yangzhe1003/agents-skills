@@ -1,0 +1,4 @@
+interface:
+  display_name: "凌瑶瑶 · 手帐创作"
+  short_description: "以凌瑶瑶的第一人称撰写日记，搭配手帐素材并预览微信公众号图文"
+  default_prompt: "用 $yaoyao-journal 根据我提供的真实素材写一篇幺幺的手帐，先在本地预览。"

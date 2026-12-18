@@ -38,8 +38,7 @@ title_display: "APIv3/普通商户/支付分产品/微信支付分/API列表/小
 | 参数名 | 类型 | 必填 | 描述 |
 | --- |  --- | --- | --- |
 | businessType | string(32) | true | 固定值，请传入wxpayScoreUse |
-| extraData | Object | true | 需要传递给支付分的业务数据。 |
-| extraData.package | string(128) | true | 【跳转支付分小程序订单数据包】创建支付分订单成功后返回，用于拉起支付分小程序确认订单页面，由数字大小写字母\_-符号组成，不超过300字符。 |
+| extraData | Object | true | 需要传递给支付分的业务数据。<br>属性<br>package必填  string(128)<br>【跳转支付分小程序订单数据包】创建支付分订单成功后返回，用于拉起支付分小程序确认订单页面，由数字大小写字母\_-符号组成，不超过300字符。 |
 
 wx.openBusinessView 请求示例
 

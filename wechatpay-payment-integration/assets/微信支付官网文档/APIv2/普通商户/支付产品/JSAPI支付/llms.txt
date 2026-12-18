@@ -1,4 +1,4 @@
->更新时间：2026.10.09
+>更新时间：2026.11.08
 
 # 微信支付 - JSAPI支付（普通商户）文档索引
 
@@ -11,7 +11,6 @@
 - [开发指引](https://pay.weixin.qq.com/doc/v2/merchant/4011935209.md)
 - [接入前准备](https://pay.weixin.qq.com/doc/v2/merchant/4011935208.md)
 - [支付账户](https://pay.weixin.qq.com/doc/v2/merchant/4011987995.md)
-- [案例介绍](https://pay.weixin.qq.com/doc/v2/merchant/4011935207.md)
 - [获取微信版本号](https://pay.weixin.qq.com/doc/v2/merchant/4011935210.md)
 
 ## API 列表

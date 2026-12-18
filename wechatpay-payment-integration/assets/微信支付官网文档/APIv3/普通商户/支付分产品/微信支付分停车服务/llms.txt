@@ -1,4 +1,4 @@
->更新时间：2026.10.09
+>更新时间：2026.11.08
 
 # 微信支付 - 微信支付分停车服务（普通商户）文档索引
 
@@ -9,6 +9,7 @@
 - [常见问题](https://pay.weixin.qq.com/doc/v3/merchant/4016183517.md)
 - [开发指引](https://pay.weixin.qq.com/doc/v3/merchant/4012077649.md)
 - [开发接入准备](https://pay.weixin.qq.com/doc/v3/merchant/4012077356.md)
+- [接入易错点](https://pay.weixin.qq.com/doc/v3/merchant/4054257703.md)
 - [错误码](https://pay.weixin.qq.com/doc/v3/merchant/4020807295.md)
 
 ## API 列表

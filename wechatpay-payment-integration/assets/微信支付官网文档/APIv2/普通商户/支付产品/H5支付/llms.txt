@@ -1,4 +1,4 @@
->更新时间：2026.10.09
+>更新时间：2026.11.08
 
 # 微信支付 - H5支付（普通商户）文档索引
 
@@ -11,7 +11,6 @@
 - [常见问题](https://pay.weixin.qq.com/doc/v2/merchant/4011936869.md)
 - [开发指引](https://pay.weixin.qq.com/doc/v2/merchant/4011936565.md)
 - [支付账户](https://pay.weixin.qq.com/doc/v2/merchant/4011988025.md)
-- [案例介绍](https://pay.weixin.qq.com/doc/v2/merchant/4011936298.md)
 - [获取用户ip指引](https://pay.weixin.qq.com/doc/v2/merchant/4011937139.md)
 
 ## API 列表

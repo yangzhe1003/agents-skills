@@ -1,4 +1,4 @@
->更新时间：2026.10.09
+>更新时间：2026.11.08
 
 # 微信支付 - APP支付（普通商户）文档索引
 
@@ -12,7 +12,6 @@
 - [常见问题](https://pay.weixin.qq.com/doc/v2/merchant/4017131394.md)
 - [开发指引](https://pay.weixin.qq.com/doc/v2/merchant/4011936686.md)
 - [支付账户](https://pay.weixin.qq.com/doc/v2/merchant/4011988011.md)
-- [页面推荐示例](https://pay.weixin.qq.com/doc/v2/merchant/4011936606.md)
 
 ## API 列表
 - [统一下单](https://pay.weixin.qq.com/doc/v2/merchant/4011936987.md)
